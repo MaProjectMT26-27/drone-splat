@@ -46,9 +46,9 @@ class MockData:
             raise StopIteration
 
         frame = self.frame
-        image_data = Image.open(self.image_paths[frame - FIRST_FRAME])
+        image = Image.open(self.image_paths[frame - FIRST_FRAME])
         with BytesIO() as buf:
-            image_data.save(buf, format="PNG")
+            image.save(buf, format="PNG")
             image_data = buf.getvalue()
 
         sensor_data = self.motion_data.iloc[frame - FIRST_FRAME].to_dict()
@@ -57,5 +57,6 @@ class MockData:
         return {
             "frame": frame,
             "sensor_data": sensor_data,
-            "image_data": BytesIO(image_data),
+            "image": image,
+            "image_bytes": BytesIO(image_data),
         }

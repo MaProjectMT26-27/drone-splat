@@ -29,6 +29,15 @@
               uv
               ruff
               stdenv.cc.cc.lib
+              stdenv.cc
+              stdenv.cc.cc.lib
+              zlib
+              pkg-config
+              libsForQt5.wrapQtAppsHook
+              (python314Packages.matplotlib.override {
+                # https://discourse.nixos.org/t/python-matplotlib-cant-show-plot-in-nixos/52562/3
+                enableQt = true;
+              })
             ];
 
             env = {
@@ -39,6 +48,7 @@
                 with pkgs;
                 [
                   stdenv.cc.cc.lib
+                  zlib
                 ]
               );
             };

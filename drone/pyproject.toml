@@ -11,6 +11,7 @@ dependencies = [
     "torch>=2.14.1",
     "numpy>=2.5.5",
     "tqdm>=4.70.1",
+    "opencv-python>=5.1.0.95",
 ]
 
 [[tool.uv.index]]

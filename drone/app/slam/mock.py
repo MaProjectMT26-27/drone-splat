@@ -3,6 +3,7 @@ import torch
 
 
 def start_mock_slam():
+    print("Starting mock slam module")
     xfeat = torch.hub.load(
         "verlab/accelerated_features", "XFeat", pretrained=True, top_k=4096
     )
