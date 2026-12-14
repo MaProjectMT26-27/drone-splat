@@ -6,5 +6,5 @@ if __name__ == "__main__":
     questions = [inquirer.Confirm("mock", message="Use mock data?", default=False)]
     answers = inquirer.prompt(questions)
     if answers and answers["mock"]:
-        start_mock_image_transmission()
         start_mock_slam()
+        # start_mock_image_transmission()
