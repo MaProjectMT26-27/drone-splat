@@ -13,7 +13,9 @@ FRAMERATE = 50
 
 
 class MockData:
-    def __init__(self) -> None:
+    def __init__(self, repeating: bool) -> None:
+        self.repeating = repeating
+
         self.image_paths = natsorted([p for p in IMAGE_SEQUENCE_PATH.iterdir()])
         self.motion_data = pd.read_csv(
             MOTION_DATA_PATH,
@@ -40,7 +42,7 @@ class MockData:
         return self
 
     def __next__(self):
-        if self.frame > LAST_FRAME:
+        if not self.repeating and self.frame > LAST_FRAME:
             raise StopIteration
 
         frame = self.frame

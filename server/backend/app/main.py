@@ -1,7 +1,7 @@
 import io
-from PIL import Image
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
+from PIL import Image
 
 app = FastAPI()
 
@@ -31,6 +31,5 @@ async def ws_image_recieve(websocket: WebSocket):
             image_data = b"".join([image_data, data])
     except WebSocketDisconnect:
         manager.disconnect(websocket)
-        # TODO: remove display image
         image = Image.open(io.BytesIO(image_data))
         image.show()
