@@ -1,4 +1,3 @@
-from utils.mock import MockData
 import torch
 
 

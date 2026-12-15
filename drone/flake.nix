@@ -26,6 +26,7 @@
           default = pkgs.mkShell {
             packages = with pkgs; [
               uv
+              ruff
               python313
               stdenv.cc
               stdenv.cc.cc.lib

@@ -1,8 +1,8 @@
+from io import BytesIO
 from pathlib import Path
 
 import pandas as pd
 from natsort import natsorted
-from io import BytesIO
 from PIL import Image
 
 IMAGE_SEQUENCE_PATH = Path("data/mock/jpg_sequence_1490")
@@ -49,14 +49,15 @@ class MockData:
         image = Image.open(self.image_paths[frame - FIRST_FRAME])
         with BytesIO() as buf:
             image.save(buf, format="PNG")
-            image_data = buf.getvalue()
+            image_bytes = buf.getvalue()
 
         sensor_data = self.motion_data.iloc[frame - FIRST_FRAME].to_dict()
 
         self.frame += 1
         return {
             "frame": frame,
+            "timestamp_ms": sensor_data["timestamp_ms"],
             "sensor_data": sensor_data,
             "image": image,
-            "image_bytes": BytesIO(image_data),
+            "image_bytes": image_bytes,
         }
