@@ -4,11 +4,12 @@ from pathlib import Path
 import pandas as pd
 from natsort import natsorted
 from PIL import Image
+import tqdm
 
 IMAGE_SEQUENCE_PATH = Path("data/mock/jpg_sequence_1490")
 MOTION_DATA_PATH = Path("data/mock/motion_data.csv")
 FIRST_FRAME = 1490
-LAST_FRAME = 2382
+NUM_FRAMES = 10  # 893
 FRAMERATE = 50
 
 
@@ -16,7 +17,17 @@ class MockData:
     def __init__(self, repeating: bool) -> None:
         self.repeating = repeating
 
-        self.image_paths = natsorted([p for p in IMAGE_SEQUENCE_PATH.iterdir()])
+        self.image_paths = natsorted([p for p in IMAGE_SEQUENCE_PATH.iterdir()])[
+            :NUM_FRAMES
+        ]
+        self.images = [Image.open(p) for p in self.image_paths]
+        self.image_bytes = []
+
+        for image in tqdm.tqdm(self.images):
+            with BytesIO() as buf:
+                image.save(buf, format="PNG")
+                self.image_bytes.append(buf.getvalue())
+
         self.motion_data = pd.read_csv(
             MOTION_DATA_PATH,
             index_col="frame",
@@ -34,7 +45,7 @@ class MockData:
                 "org_gyro_z",
             ],
             skiprows=[r for r in range(1, FIRST_FRAME)],
-            nrows=LAST_FRAME - FIRST_FRAME + 1,
+            nrows=NUM_FRAMES,
         )
 
     def __iter__(self):
@@ -42,14 +53,14 @@ class MockData:
         return self
 
     def __next__(self):
-        if not self.repeating and self.frame > LAST_FRAME:
-            raise StopIteration
+        if self.frame >= FIRST_FRAME + NUM_FRAMES:
+            if not self.repeating:
+                raise StopIteration
+            self.frame = FIRST_FRAME
 
         frame = self.frame
-        image = Image.open(self.image_paths[frame - FIRST_FRAME])
-        with BytesIO() as buf:
-            image.save(buf, format="PNG")
-            image_bytes = buf.getvalue()
+        image = self.images[frame - FIRST_FRAME]
+        image_bytes = self.image_bytes[frame - FIRST_FRAME]
 
         sensor_data = self.motion_data.iloc[frame - FIRST_FRAME].to_dict()
 
