@@ -9,7 +9,7 @@ import tqdm
 IMAGE_SEQUENCE_PATH = Path("data/mock/jpg_sequence_1490")
 MOTION_DATA_PATH = Path("data/mock/motion_data.csv")
 FIRST_FRAME = 1490
-NUM_FRAMES = 10  # 893
+NUM_FRAMES = 893
 FRAMERATE = 50
 
 
@@ -25,7 +25,7 @@ class MockData:
 
         for image in tqdm.tqdm(self.images):
             with BytesIO() as buf:
-                image.save(buf, format="PNG")
+                image.save(buf, format="JPEG")
                 self.image_bytes.append(buf.getvalue())
 
         self.motion_data = pd.read_csv(
