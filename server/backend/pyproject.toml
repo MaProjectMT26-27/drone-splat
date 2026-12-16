@@ -8,6 +8,7 @@ dependencies = [
     "numpy>=2.5.5",
     "pillow>=13.0.0",
     "python-dotenv>=1.2.4",
+    "rtsp>=2.0.3",
     "sqlmodel>=0.0.50",
     "websockets>=17.4",
 ]

@@ -2,9 +2,9 @@ from io import BytesIO
 from pathlib import Path
 
 import pandas as pd
+import tqdm
 from natsort import natsorted
 from PIL import Image
-import tqdm
 
 IMAGE_SEQUENCE_PATH = Path("data/mock/jpg_sequence_1490")
 MOTION_DATA_PATH = Path("data/mock/motion_data.csv")
@@ -24,6 +24,7 @@ class MockData:
         self.image_bytes = []
 
         for image in tqdm.tqdm(self.images):
+            image.load()
             with BytesIO() as buf:
                 image.save(buf, format="JPEG")
                 self.image_bytes.append(buf.getvalue())

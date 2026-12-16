@@ -13,6 +13,7 @@ dependencies = [
     "tqdm>=4.70.1",
     "opencv-python>=5.1.0.95",
     "funcy>=2.1",
+    "rtsp>=2.0.3",
 ]
 
 [[tool.uv.index]]
